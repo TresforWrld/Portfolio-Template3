@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outer Space — Explore the Universe</title>
+  <style>
+    :root {
+      --bg: #0d1a26;
+      --card: #132c3f;
+      --accent: #00c4b4;
+      --text: #e0f7fa;
+      --text-light: #b0e0e6;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .navbar {
+      background: rgba(19,44,63,0.9);
+      backdrop-filter: blur(8px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e4a5f;
+    }
+    .nav-left, .nav-right { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-link {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-link:hover { color: var(--accent); }
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .search-bar {
+      background: var(--card);
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      width: 320px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border: 1px solid #1e4a5f;
+    }
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: white;
+      flex: 1;
+      outline: none;
+    }
+    .hero, .section {
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .intro-card {
+      background: linear-gradient(135deg, #0f2a3a, #0a1f2b);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin: 2rem 0;
+      border: 1px solid #1e4a5f;
+      position: relative;
+      overflow: hidden;
+    }
+    .intro-title {
+      font-size: 3.2rem;
+      font-weight: bold;
+      background: linear-gradient(to right, #00f2e6, #00c4b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .bubble {
+      background: rgba(0,196,180,0.12);
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 420px;
+      margin: 1.5rem 0;
+      border: 1px solid var(--accent);
+    }
+    .btn {
+      background: var(--accent);
+      color: #0d1a26;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { background: #00e0cc; transform: translateY(-2px); }
+    .section-title {
+      font-size: 2.1rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      text-align: center;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .diff-card, .pea-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.8rem;
+      border: 1px solid #1e4a5f;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border: 1px solid #1e4a5f;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.04); }
+    .variation {
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .variation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .variation-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid #1e4a5f;
+    }
+    .variation-card img {
+      width: 100%;
+      border-radius: 12px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+    .nav-dots {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #1e4a5f;
+      border-radius: 50%;
+    }
+    .dot.active { background: var(--accent); }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-light);
+      border-top: 1px solid #1e4a5f;
+      margin-top: 4rem;
+    }
+    .scroll-hint {
+      text-align: center;
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <span style="font-weight:bold; color:var(--accent);">Menu</span>
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link">Image</a>
+      <a href="#" class="nav-link">Save</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Account</a>
+    </div>
+    <div class="nav-right">
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." />
+        <span>🎤</span><span>📷</span>
+      </div>
+      <div class="user">
+        <span>Initial.han</span>
+        <span>📸</span> <!-- placeholder avatar -->
+      </div>
+      <span style="font-size:1.4rem;">☰</span>
+    </div>
+  </nav>
+
+  <div class="hero">
+
+    <div style="text-align:center; margin:2rem 0;">
+      <h2 style="color:var(--accent); font-size:1.8rem;">COLLABORATION</h2>
+    </div>
+
+    <div class="intro-card">
+      <h1 class="intro-title">OUTER SPACE</h1>
+
+      <div class="bubble">
+        <strong>What is Outer Space?</strong><br><br>
+        Outer space is the vast, empty expanse beyond Earth's atmosphere, containing various celestial bodies such as stars, planets, satellites, nebulae, galaxies, comets, asteroids, meteors, and dust.
+      </div>
+
+      <button class="btn" style="margin:1rem 0;">Get Started</button>
+
+      <div style="position:absolute; bottom:1.5rem; right:1.5rem;">
+        <button class="btn">→</button>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin:3rem 0;">
+      <button class="btn">LOGOUT</button>
+      <button class="btn" style="margin-left:1rem; background:#1e4a5f; color:white;">ACCOUNT</button>
+    </div>
+
+    <div class="scroll-hint">SCROLL ▼</div>
+
+  </div>
+
+  <!-- Difference Section -->
+  <section class="section">
+    <h2 class="section-title">DIFFERENCE</h2>
+
+    <div class="grid-2">
+      <div class="diff-card">
+        <p><strong>Difference from Outer Space</strong><br><br>
+        A galaxy is a massive collection of stars, gas, dust, and dark matter bound together by gravity. Galaxies come in various shapes and sizes, such as spiral, elliptical, and irregular. They contain billions of stars that form planetary systems within them.</p>
+        <button class="btn" style="margin-top:1rem;">Examples of Galaxies →</button>
+      </div>
+
+      <div class="pea-card">
+        <h3>Green Pea</h3>
+        <p>Green Pea galaxies are a type of compact, star-forming galaxy discovered in the Sloan Digital Sky Survey (SDSS) in 2007–2009 by citizen scientists (Galaxy Zoo volunteers). They appear small and green in SDSS images due to strong oxygen emission lines. These galaxies are known for extremely high star formation rates and are considered local analogs of very early universe galaxies.</p>
+        <button class="btn" style="margin-top:1rem;">NEXT</button>
+      </div>
+    </div>
+
+    <!-- Gallery preview -->
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800" alt="Nebula 1">
+      <img src="https://images.unsplash.com/photo-1447433589675-4aaa569f3e05?w=800" alt="Nebula 2">
+      <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=800" alt="Stars">
+    </div>
+
+    <div style="text-align:center; margin:2rem 0;">
+      <button class="btn">PAGE</button>
+      <button class="btn" style="margin-left:1rem;">GALLERY</button>
+    </div>
+
+    <div class="scroll-hint">SCROLL ▼</div>
+  </section>
+
+  <!-- Variation Section -->
+  <section class="section variation">
+    <h2 class="section-title">Its Type Variation</h2>
+
+    <div style="display:flex; justify-content:center; gap:1.5rem; margin:1.5rem 0; flex-wrap:wrap;">
+      <button class="btn">Galaxy</button>
+      <button class="btn" style="background:#1e4a5f;">Green Pea</button>
+    </div>
+
+    <div class="variation-grid">
+      <div class="variation-card">
+        <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?w=600" alt="Lightning nebula">
+        <p>Galaxies with intense regions</p>
+      </div>
+      <div class="variation-card">
+        <img src="https://images.unsplash.com/photo-1447433589675-4aaa569f3e05?w=600" alt="Greenish nebula">
+        <p>Green Pea style</p>
+      </div>
+      <div class="variation-card">
+        <img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=600" alt="Cosmic green">
+        <p>Another variation</p>
+      </div>
+    </div>
+
+    <div class="nav-dots">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>SPECIAL COLLABORATION</p>
+    <p>ABOUT OUTER SPACE</p>
+    <p style="margin-top:1rem; font-size:0.9rem; color:#78909c;">© Outer Space Explorer</p>
+  </footer>
+
+</body>
+  </html>
